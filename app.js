@@ -28,7 +28,6 @@ const btnNarrate = document.getElementById('btnNarrate');
 const toggleSound = document.getElementById('toggleSound');
 const toggleNarration = document.getElementById('toggleNarration');
 const toggleReading = document.getElementById('toggleReading');
-
 const lottieStarsEl = document.getElementById('lottieStars');
 
 /* ========= Render ========= */
@@ -54,11 +53,11 @@ function renderPages() {
     bookEl.appendChild(section);
   });
 
-  // pilha (última por cima)
+  // z-index
   const stack = Array.from(document.querySelectorAll('.page'));
   stack.forEach((pg, i) => pg.style.zIndex = String(stack.length - i));
 
-  // clique nas imagens interativas: estrelas + confete + "yeah!"
+  // clique nas imagens interativas
   document.querySelectorAll('.imgbox[data-interactive="true"]').forEach(box => {
     box.style.cursor = 'pointer';
     box.addEventListener('click', () => {
@@ -78,14 +77,21 @@ let soundEnabled = true;
 let narrationEnabled = true;
 
 /* ========= Sons (Howler) ========= */
-let flipSound, clickSound, cheerSound; // removi laugh/giggle
+let flipSound, clickSound, cheerSound;
 const notes = {};
+
+// debug de áudio
+function attachHowlerDebug(h) {
+  if (!h) return;
+  h.on('loaderror', (id, err) => console.warn('[AUDIO loaderror]', err));
+  h.on('playerror', (id, err) => console.warn('[AUDIO playerror]', err));
+}
 
 window.addEventListener('load', () => {
   try {
-    // inclui fallback com .MP3 maiúsculo (caso seu arquivo esteja assim no repo)
-    flipSound  = new Howl({ src: ['assets/page-flip.mp3', 'assets/page-flip.MP3'], volume: 0.4 });
-    clickSound = new Howl({ src: ['assets/click.mp3',     'assets/click.MP3'],     volume: 0.3 });
+    flipSound  = new Howl({ src: ['assets/page-flip.mp3', 'assets/page-flip.MP3'], volume: 0.45 });
+    clickSound = new Howl({ src: ['assets/click.mp3',     'assets/click.MP3'],     volume: 0.35 });
+    attachHowlerDebug(flipSound); attachHowlerDebug(clickSound);
   } catch (e) { console.warn('Howler (flip/click) falhou:', e); }
 
   try {
@@ -93,13 +99,16 @@ window.addEventListener('load', () => {
     notes.re = new Howl({ src: ['assets/notes/re.mp3'], volume: 0.6 });
     notes.mi = new Howl({ src: ['assets/notes/mi.mp3'], volume: 0.6 });
     notes.fa = new Howl({ src: ['assets/notes/fa.mp3'], volume: 0.6 });
+    attachHowlerDebug(notes.do); attachHowlerDebug(notes.re);
+    attachHowlerDebug(notes.mi); attachHowlerDebug(notes.fa);
   } catch (e) { console.warn('Howler (notes) falhou:', e); }
 
   try {
     cheerSound = new Howl({ src: ['assets/sfx/yeah.mp3'], volume: 0.6 });
+    attachHowlerDebug(cheerSound);
   } catch (e) { console.warn('Howler (sfx) falhou:', e); }
 
-  // restaurar preferências
+  // preferências
   const savedRead = localStorage.getItem('bf_readingMode') === '1';
   toggleReading.checked = savedRead;
   document.body.classList.toggle('reading-mode', savedRead);
@@ -111,7 +120,29 @@ window.addEventListener('load', () => {
   loadLottieOnce();
 });
 
-/* ========= Som helpers ========= */
+/* ========= Desbloqueio de áudio (1º gesto do usuário) ========= */
+let audioUnlocked = false;
+function unlockAudioOnce() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try {
+    if (clickSound) {
+      clickSound.mute(true);
+      clickSound.play();
+      clickSound.once('play', () => {
+        clickSound.stop();
+        clickSound.mute(false);
+        console.log('[AUDIO] desbloqueado');
+      });
+    }
+  } catch (e) {
+    console.warn('Falha ao desbloquear áudio:', e);
+  }
+}
+window.addEventListener('pointerdown', unlockAudioOnce, { once: true, passive: true });
+window.addEventListener('keydown',      unlockAudioOnce, { once: true });
+
+/* ========= Funções de som ========= */
 function playFlip() { if (soundEnabled && flipSound) flipSound.play(); }
 function playClick() { if (soundEnabled && clickSound) clickSound.play(); }
 function playNote(name) {
@@ -128,9 +159,7 @@ function speak(text) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'pt-BR'; u.rate = 1; u.pitch = 1;
     speechSynthesis.speak(u);
-  } catch (e) {
-    console.warn('Narração não suportada neste navegador.', e);
-  }
+  } catch (e) { console.warn('Narração não suportada.', e); }
 }
 function narrateCurrentPage() {
   if (!narrationEnabled) return;
@@ -180,21 +209,15 @@ function popConfettiSmall(){
 /* ========= View / Navegação ========= */
 function updateView() {
   const all = pages();
-  all.forEach((pg, i) => {
-    pg.classList.toggle('flipped', i < currentIndex);
-  });
-
+  all.forEach((pg, i) => pg.classList.toggle('flipped', i < currentIndex));
   btnPrev.disabled = currentIndex === 0;
   btnNext.disabled = currentIndex >= all.length;
-
-  // fim do livro
   if (currentIndex === all.length) celebrate();
-
   localStorage.setItem('bf_currentIndex', String(currentIndex));
 }
-function nextPage() { if (currentIndex < pages().length) { currentIndex++; updateView(); playFlip(); } }
-function prevPage() { if (currentIndex > 0) { currentIndex--; updateView(); playFlip(); } }
-function restart() { currentIndex = 0; updateView(); playClick(); }
+function nextPage(){ if (currentIndex < pages().length){ currentIndex++; updateView(); playFlip(); } }
+function prevPage(){ if (currentIndex > 0){ currentIndex--; updateView(); playFlip(); } }
+function restart(){ currentIndex = 0; updateView(); playClick(); }
 
 /* ========= Eventos ========= */
 btnNext.addEventListener('click', nextPage);
@@ -230,7 +253,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '4') playNote('fa');
 });
 
-/* Gestos touch (swipe) */
+/* Gestos touch */
 let startX = null;
 document.querySelector('.stage').addEventListener('touchstart', (e) => {
   startX = e.touches[0].clientX;
@@ -250,7 +273,7 @@ document.querySelectorAll('.key').forEach(btn => {
   btn.addEventListener('click', () => playNote(btn.dataset.note));
 });
 
-/* GSAP — entrada do header + hover dos botões */
+/* GSAP */
 window.addEventListener('load', () => {
   if (window.gsap) {
     gsap.to('.brand .logo', { y: 0, opacity: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)' });
@@ -261,5 +284,5 @@ window.addEventListener('load', () => {
       btn.addEventListener('mouseleave', () => gsap.to(btn, { scale: 1.00, duration: 0.15 }));
     });
   }
-  updateView(); // estado inicial
+  updateView();
 });
