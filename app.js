@@ -1,92 +1,22 @@
 /* ========= Conteúdo das páginas ========= */
 const PAGES = [
-  // Capítulo 1
-  {
-    title: "Cap. 1 — O chapéu sumiu! (pág. 1)",
-    img: "assets/cap1-img1.png",
-    alt: "Bolachinha surpreso na porta da casinha",
-    text: "Era manhã na Floresta Mágica. O sol brilhava dourado e os passarinhos cantavam. Bolachinha Feliz espreguiçou-se… e levou as mãos à cabeça.",
-    interactive: true
-  },
-  {
-    title: "Cap. 1 — O chapéu sumiu! (pág. 2)",
-    img: "assets/cap1-img2.png",
-    alt: "Amigos chegando e trilha de farelos",
-    text: "“Ué… cadê meu chapéu laranja mágico?” Procuraram por toda parte, nada! Ele chamou os amigos: Melodia, Pipoca, Tico e o pet Cookie."
-  },
+  { title: "Cap. 1 — O chapéu sumiu! (pág. 1)", img: "assets/cap1-img1.png", alt: "Bolachinha surpreso na porta da casinha", text: "Era manhã na Floresta Mágica. O sol brilhava dourado e os passarinhos cantavam. Bolachinha Feliz espreguiçou-se… e levou as mãos à cabeça.", interactive: true },
+  { title: "Cap. 1 — O chapéu sumiu! (pág. 2)", img: "assets/cap1-img2.png", alt: "Amigos chegando e trilha de farelos", text: "“Ué… cadê meu chapéu laranja mágico?” Procuraram por toda parte, nada! Ele chamou os amigos: Melodia, Pipoca, Tico e o pet Cookie." },
 
-  // Capítulo 2
-  {
-    title: "Cap. 2 — Floresta das Risadas (pág. 3)",
-    img: "assets/cap2-img1.png",
-    alt: "Portal de árvores sorridentes",
-    text: "Na entrada, árvores com rostinhos sorridentes bloquearam o caminho e disseram: “Só passa quem nos fizer rir!”",
-    interactive: true
-  },
-  {
-    title: "Cap. 2 — Floresta das Risadas (pág. 4)",
-    img: "assets/cap2-img2.png",
-    alt: "Tentativas engraçadas e Tico caindo",
-    text: "Melodia tocou, Pipoca fez caretas… nada. Tico tropeçou e caiu de pernas pro ar. As árvores riram tanto que abriram o portão mágico!"
-  },
+  { title: "Cap. 2 — Floresta das Risadas (pág. 3)", img: "assets/cap2-img1.png", alt: "Portal de árvores sorridentes", text: "Na entrada, árvores com rostinhos sorridentes bloquearam o caminho e disseram: “Só passa quem nos fizer rir!”", interactive: true },
+  { title: "Cap. 2 — Floresta das Risadas (pág. 4)", img: "assets/cap2-img2.png", alt: "Tentativas engraçadas e Tico caindo", text: "Melodia tocou, Pipoca fez caretas… nada. Tico tropeçou e caiu de pernas pro ar. As árvores riram tanto que abriram o portão mágico!" },
 
-  // Capítulo 3
-  {
-    title: "Cap. 3 — Rio Gelatinoso (pág. 5)",
-    img: "assets/cap3-img1.png",
-    alt: "Rio de gelatina colorida",
-    text: "Do outro lado, um rio feito de gelatina brilhava como arco-íris. Tico tentou atravessar e ficou preso até o joelho!"
-  },
-  {
-    title: "Cap. 3 — Rio Gelatinoso (pág. 6)",
-    img: "assets/cap3-img2.png",
-    alt: "Notas musicais e ponte de gelatina",
-    text: "Notas musicais flutuavam no ar. Melodia tocou a sequência certa e a gelatina virou uma ponte colorida. Todos atravessaram felizes.",
-    interactive: true
-  },
+  { title: "Cap. 3 — Rio Gelatinoso (pág. 5)", img: "assets/cap3-img1.png", alt: "Rio de gelatina colorida", text: "Do outro lado, um rio feito de gelatina brilhava como arco-íris. Tico tentou atravessar e ficou preso até o joelho!" },
+  { title: "Cap. 3 — Rio Gelatinoso (pág. 6)", img: "assets/cap3-img2.png", alt: "Notas musicais e ponte de gelatina", text: "Notas musicais flutuavam no ar. Melodia tocou a sequência certa e a gelatina virou uma ponte colorida. Todos atravessaram felizes.", interactive: true },
 
-  // Capítulo 4
-  {
-    title: "Cap. 4 — Vila dos Brinquedos (pág. 7)",
-    img: "assets/cap4-img1.png",
-    alt: "Vila feita de brinquedos",
-    text: "Chegaram a uma vila mágica: cavalinhos, blocos e bonecos vivos. Um urso de pelúcia gigante apareceu com um chapéu de mágico."
-  },
-  {
-    title: "Cap. 4 — Vila dos Brinquedos (pág. 8)",
-    img: "assets/cap4-img2.png",
-    alt: "Urso com 3 caixas, resposta da Pipoca",
-    text: "“Resolva a charada!” — disse o urso, mostrando três caixas. Pipoca respondeu: “É um biscoito!” A caixa amarela revelou a chave mágica."
-  },
+  { title: "Cap. 4 — Vila dos Brinquedos (pág. 7)", img: "assets/cap4-img1.png", alt: "Vila feita de brinquedos", text: "Chegaram a uma vila mágica: cavalinhos, blocos e bonecos vivos. Um urso de pelúcia gigante apareceu com um chapéu de mágico." },
+  { title: "Cap. 4 — Vila dos Brinquedos (pág. 8)", img: "assets/cap4-img2.png", alt: "Urso com 3 caixas, resposta da Pipoca", text: "“Resolva a charada!” — disse o urso, mostrando três caixas. Pipoca respondeu: “É um biscoito!” A caixa amarela revelou a chave mágica." },
 
-  // Capítulo 5
-  {
-    title: "Cap. 5 — Fábrica de Biscoitos (pág. 9)",
-    img: "assets/cap5-img1.png",
-    alt: "Chegada à fábrica de biscoitos",
-    text: "A estrada levou à Fábrica de Biscoitos. Chaminés soltavam fumaça doce em forma de corações. O cheirinho era delicioso!"
-  },
-  {
-    title: "Cap. 5 — Fábrica de Biscoitos (pág. 10)",
-    img: "assets/cap5-img2.png",
-    alt: "Chapéu preso e festa com biscoitos",
-    text: "O chapéu do Bolachinha estava preso numa máquina. Cookie puxou a alavanca, tudo parou e eles festejaram com biscoitos mágicos voando pelo ar!",
-    interactive: true
-  },
+  { title: "Cap. 5 — Fábrica de Biscoitos (pág. 9)", img: "assets/cap5-img1.png", alt: "Chegada à fábrica de biscoitos", text: "A estrada levou à Fábrica de Biscoitos. Chaminés soltavam fumaça doce em forma de corações. O cheirinho era delicioso!" },
+  { title: "Cap. 5 — Fábrica de Biscoitos (pág. 10)", img: "assets/cap5-img2.png", alt: "Chapéu preso e festa com biscoitos", text: "O chapéu do Bolachinha estava preso numa máquina. Cookie puxou a alavanca, tudo parou e eles festejaram com biscoitos mágicos voando pelo ar!", interactive: true },
 
-  // Final
-  {
-    title: "O que aprendemos hoje?",
-    img: "assets/valores.png",
-    alt: "Ícones de amizade, compartilhar, criatividade e alegria",
-    text: "Amizade 🤝 • Compartilhar 🍪 • Criatividade 🎨 • Alegria 😄. Obrigado por ler! Créditos na próxima página."
-  },
-  {
-    title: "Créditos & Próximas aventuras",
-    img: "assets/creditos.png",
-    alt: "Agradecimentos e teaser",
-    text: "Em breve: novas aventuras do Bolachinha Feliz e sua turma! 🌈🍪"
-  },
+  { title: "O que aprendemos hoje?", img: "assets/valores.png", alt: "Ícones de amizade, compartilhar, criatividade e alegria", text: "Amizade 🤝 • Compartilhar 🍪 • Criatividade 🎨 • Alegria 😄. Obrigado por ler! Créditos na próxima página." },
+  { title: "Créditos & Próximas aventuras", img: "assets/creditos.png", alt: "Agradecimentos e teaser", text: "Em breve: novas aventuras do Bolachinha Feliz e sua turma! 🌈🍪" },
 ];
 
 /* ========= Elementos ========= */
@@ -100,7 +30,6 @@ const toggleNarration = document.getElementById('toggleNarration');
 const toggleReading = document.getElementById('toggleReading');
 
 const lottieStarsEl = document.getElementById('lottieStars');
-const lottieGiggleEl = document.getElementById('lottieGiggle');
 
 /* ========= Render ========= */
 function renderPages() {
@@ -116,8 +45,8 @@ function renderPages() {
         <h2>${pg.title}</h2>
         <div class="imgbox" data-interactive="${!!pg.interactive}">
           ${pg.img
-        ? `<img src="${pg.img}" alt="${pg.alt || ''}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Imagem em ${pg.img} não encontrada'}))">`
-        : `<div class="placeholder">(Espaço para imagem)</div>`}
+            ? `<img src="${pg.img}" alt="${pg.alt || ''}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',textContent:'Imagem em ${pg.img} não encontrada'}))">`
+            : `<div class="placeholder">(Espaço para imagem)</div>`}
         </div>
         <p>${pg.text}</p>
       </div>
@@ -125,14 +54,19 @@ function renderPages() {
     bookEl.appendChild(section);
   });
 
-  // pilha de sobreposição (última por cima)
+  // pilha (última por cima)
   const stack = Array.from(document.querySelectorAll('.page'));
   stack.forEach((pg, i) => pg.style.zIndex = String(stack.length - i));
 
-  // clique nas imagens interativas: estrelinhas
+  // clique nas imagens interativas: estrelas + confete + "yeah!"
   document.querySelectorAll('.imgbox[data-interactive="true"]').forEach(box => {
     box.style.cursor = 'pointer';
-    box.addEventListener('click', () => { playClick(); playStars(); });
+    box.addEventListener('click', () => {
+      playClick();
+      playStars();
+      popConfettiSmall();
+      try { if (soundEnabled && cheerSound) cheerSound.play(); } catch (e) {}
+    });
   });
 }
 renderPages();
@@ -144,13 +78,14 @@ let soundEnabled = true;
 let narrationEnabled = true;
 
 /* ========= Sons (Howler) ========= */
-let flipSound, clickSound, laughSound, cheerSound;
+let flipSound, clickSound, cheerSound; // removi laugh/giggle
 const notes = {};
 
 window.addEventListener('load', () => {
   try {
-    flipSound = new Howl({ src: ['assets/page-flip.mp3'], volume: 0.4 });
-    clickSound = new Howl({ src: ['assets/click.mp3'], volume: 0.3 });
+    // inclui fallback com .MP3 maiúsculo (caso seu arquivo esteja assim no repo)
+    flipSound  = new Howl({ src: ['assets/page-flip.mp3', 'assets/page-flip.MP3'], volume: 0.4 });
+    clickSound = new Howl({ src: ['assets/click.mp3',     'assets/click.MP3'],     volume: 0.3 });
   } catch (e) { console.warn('Howler (flip/click) falhou:', e); }
 
   try {
@@ -161,11 +96,10 @@ window.addEventListener('load', () => {
   } catch (e) { console.warn('Howler (notes) falhou:', e); }
 
   try {
-    laughSound = new Howl({ src: ['assets/sfx/laugh.mp3'], volume: 0.6 });
     cheerSound = new Howl({ src: ['assets/sfx/yeah.mp3'], volume: 0.6 });
   } catch (e) { console.warn('Howler (sfx) falhou:', e); }
 
-  // restaurar preferências (modo leitura e leitor de voz)
+  // restaurar preferências
   const savedRead = localStorage.getItem('bf_readingMode') === '1';
   toggleReading.checked = savedRead;
   document.body.classList.toggle('reading-mode', savedRead);
@@ -208,8 +142,8 @@ function narrateCurrentPage() {
   speak(`${title}. ${text}`);
 }
 
-/* ========= Lottie ========= */
-let lottieStars, lottieGiggle;
+/* ========= Lottie (só estrelas) ========= */
+let lottieStars;
 function loadLottieOnce() {
   if (!window.lottie) return;
   if (!lottieStars) {
@@ -221,28 +155,12 @@ function loadLottieOnce() {
       path: 'assets/lottie/stars.json'
     });
   }
-  if (!lottieGiggle) {
-    lottieGiggle = lottie.loadAnimation({
-      container: lottieGiggleEl,
-      renderer: 'svg',
-      loop: false,
-      autoplay: false,
-      path: 'assets/lottie/giggle.json'
-    });
-  }
 }
 function playStars() {
   if (!lottieStars) return;
   lottieStarsEl.classList.add('active');
   lottieStars.goToAndPlay(0, true);
   lottieStars.addEventListener('complete', () => lottieStarsEl.classList.remove('active'), { once: true });
-}
-function playGiggle() {
-  if (!lottieGiggle) return;
-  lottieGiggleEl.classList.add('active');
-  lottieGiggle.goToAndPlay(0, true);
-  try { if (laughSound && soundEnabled) laughSound.play(); } catch (e) { }
-  lottieGiggle.addEventListener('complete', () => lottieGiggleEl.classList.remove('active'), { once: true });
 }
 
 /* ========= Confete ========= */
@@ -251,7 +169,12 @@ function celebrate() {
     confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
   }
   playStars();
-  try { if (cheerSound && soundEnabled) cheerSound.play(); } catch (e) { }
+  try { if (cheerSound && soundEnabled) cheerSound.play(); } catch (e) {}
+}
+function popConfettiSmall(){
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 } });
+  }
 }
 
 /* ========= View / Navegação ========= */
@@ -264,8 +187,6 @@ function updateView() {
   btnPrev.disabled = currentIndex === 0;
   btnNext.disabled = currentIndex >= all.length;
 
-  // evento especial: depois da pág. 4 (índice 3 concluído)
-  if (currentIndex === 4) playGiggle();
   // fim do livro
   if (currentIndex === all.length) celebrate();
 
