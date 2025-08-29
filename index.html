@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolachinha Feliz — Livrinho Digital</title>
+  <meta name="description" content="História infantil interativa do Bolachinha Feliz com virada de página." />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Bibliotecas (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+
+  <!-- App -->
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand" aria-label="Bolachinha Feliz - Livrinho Digital">
+        <div class="logo" aria-hidden="true">🍪</div>
+        <div class="title">Bolachinha Feliz — A Aventura do Chapéu Perdido</div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Controles do livro">
+        <button class="btn" id="btnPrev" aria-label="Página anterior" title="Anterior (←)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button class="btn primary" id="btnNext" aria-label="Próxima página" title="Próxima (→)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+
+        <button class="btn secondary" id="btnRestart" aria-label="Recomeçar do início" title="Recomeçar (Home)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <button class="btn" id="btnNarrate" aria-label="Narrar esta página" title="Narrar (N)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        </button>
+
+        <label class="toggle">
+          <input type="checkbox" id="toggleSound" checked />
+          <span>Som</span>
+        </label>
+
+        <!-- NOVO: ligar/desligar leitor de voz -->
+        <label class="toggle">
+          <input type="checkbox" id="toggleNarration" checked />
+          <span>Leitor de voz</span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="toggleReading" />
+          <span>Leitura</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" aria-live="polite">
+      <div class="book" id="book" aria-label="Livro com páginas virando"></div>
+
+      <!-- Lottie overlays -->
+      <div id="lottieStars" class="lottie-overlay" aria-hidden="true"></div>
+      <div id="lottieGiggle" class="lottie-overlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- Música da Melodia -->
+    <section class="musicbar" aria-label="Músicas da Melodia">
+      <h3>🎵 Toque com a Melodia</h3>
+      <div class="keys">
+        <button class="key" data-note="do">Do</button>
+        <button class="key" data-note="re">Ré</button>
+        <button class="key" data-note="mi">Mi</button>
+        <button class="key" data-note="fa">Fá</button>
+      </div>
+      <p class="hint">Clique nas teclas ou use 1 2 3 4 no teclado.</p>
+    </section>
+
+    <p class="hint">Use as setas (← →), clique nos botões ou deslize a tela para virar.</p>
+  </main>
+
+  <footer class="site-footer">
+    Desenvolvido por Gabriel Mariano &copy;
+  </footer>
+
+</body>
+
+</html>
